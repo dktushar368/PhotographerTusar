@@ -1,0 +1,131 @@
+/* ============================================================
+   Global portfolio theme — dark, moody, image-first
+   All colors / fonts / spacing live here as CSS variables.
+   ============================================================ */
+
+:root {
+  /* Colors */
+  --bg: #0b0b0c;
+  --bg-deep: #050506;
+  --surface: #141416;
+  --surface-2: #1c1c1f;
+  --text: #f2efe9;
+  --muted: #9a968e;
+  --accent: #c9a227; /* warm brass */
+  --line: rgba(242, 239, 233, 0.12);
+
+  /* Typography */
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Layout */
+  --max-width: 1240px;
+  --section-y: clamp(5rem, 10vw, 9rem);
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+}
+
+.portfolio {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.portfolio * {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- Shared building blocks ---------- */
+
+.pf-section {
+  padding: var(--section-y) var(--gutter);
+  scroll-margin-top: 72px;
+}
+
+.pf-container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.pf-eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 0.9rem;
+  font-weight: 500;
+}
+
+.pf-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0 0 1.5rem;
+}
+
+.pf-lead {
+  color: var(--muted);
+  max-width: 46ch;
+  margin: 0;
+}
+
+/* Empty-image placeholder frame (shown until you paste a link) */
+.pf-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(242, 239, 233, 0.03) 0 12px,
+      transparent 12px 24px
+    ),
+    var(--surface);
+  color: var(--muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 1rem;
+}
+
+/* Scroll reveal */
+.pf-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.pf-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
